@@ -123,6 +123,7 @@ install-slack:
       </Verification>
       </Policy>
 
+# TODO: Upgrade to 7.1
 install-virtualbox:
   repo_file_template: deb [arch=${architecture} signed-by=/etc/apt/trusted.gpg.d/oracle_vbox_2016.gpg] http://download.virtualbox.org/virtualbox/debian ${release} contrib
   repo_file_name: virtuallbox.list
