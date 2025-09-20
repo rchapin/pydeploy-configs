@@ -15,6 +15,8 @@ install-packages:
     - jq
     - netcat-traditional
     - net-tools
+    - ntp
+    - ntpstat
     - okular
     - rsync
     - terminator
@@ -28,8 +30,14 @@ install-packages:
 # individually signed, as opposed to a package that is installed from a repo with a
 # public key
 install-slack:
-  download_url_prefix: https://downloads.slack-edge.com/releases/linux/4.35.126/prod/x64
-  package: slack-desktop-4.35.126-amd64.deb
+  #                     https://downloads.slack-edge.com/desktop-releases/linux/x64/4.45.64/slack-desktop-4.45.64-amd64.deb
+  download_url_fmt: "https://downloads.slack-edge.com/desktop-releases/linux/{arch}/{version}/slack-desktop-{version}-{pkg_arch}.deb"
+  version: 4.45.64
+  package_fmt: "slack-desktop-{version}-{pkg_arch}.deb"
+
+  download_url_prefix: https://downloads.slack-edge.com/desktop-releases/linux/4.45.64/prod/x64
+  package: slack-desktop-4.45.64-amd64.deb
+ 
   verification:
     allow_weak_digest_algos: true
     mode: debsigs
